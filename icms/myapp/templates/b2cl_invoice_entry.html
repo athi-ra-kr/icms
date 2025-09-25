@@ -1,0 +1,661 @@
+{% extends 'gov.html' %}
+
+{% block title %}Returns Filing for GST GSTR1{% endblock %}
+
+{% block content %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2CL Invoice Entry</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e9eef2;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      background-color: white;
+      margin: 30px auto;
+      padding: 20px 30px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    h2 {
+      background-color: #00b5ad;
+      color: white;
+      padding: 15px;
+      margin: -20px -30px 20px -30px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 25px;
+      padding: 15px;
+      background-color: #f8f9fa;
+      border-radius: 4px;
+    }
+    .checkbox-group input[type="checkbox"] {
+      margin-top: 2px;
+    }
+    .checkbox-group label {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .form-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .form-col {
+      flex: 1;
+      min-width: 200px;
+      max-width: 300px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+    .mandatory {
+      color: red;
+    }
+    input[type="text"], input[type="date"], select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    input[type="text"]:disabled {
+      background-color: #f5f5f5;
+      color: #666;
+    }
+    select {
+      cursor: pointer;
+    }
+    .hidden {
+      display: none;
+    }
+    .item-details {
+      margin-top: 30px;
+    }
+    .item-details h3 {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    .table-container {
+      overflow-x: auto;
+      margin-top: 15px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 800px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #f8f9fa;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .rate-col {
+      width: 80px;
+      text-align: center;
+      font-weight: bold;
+      background-color: #f8f9fa;
+    }
+    .input-col {
+      width: 150px;
+    }
+    .input-col input {
+      width: 100%;
+      padding: 6px;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      text-align: right;
+      font-size: 13px;
+    }
+    .button-container {
+      text-align: right;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+    .btn {
+      background-color: #1d4f91;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      margin-left: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+    .btn:hover {
+      background-color: #164080;
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+    .error-message {
+      color: red;
+      font-size: 12px;
+      margin-top: 5px;
+      display: none;
+    }
+    .field-error {
+      border-color: red !important;
+    }
+    .mandatory-note {
+      color: red;
+      font-size: 12px;
+      margin-bottom: 20px;
+      text-align: right;
+    }
+    @media (max-width: 768px) {
+      .form-row {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .form-col {
+        max-width: 100%;
+      }
+      .container {
+        width: 95%;
+        padding: 15px 20px;
+      }
+      h2 {
+        margin: -15px -20px 15px -20px;
+        padding: 12px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>B2C(Large) Invoices - Details</h2>
+    
+    <div class="mandatory-note">* indicates mandatory fields</div>
+
+    <form id="invoiceForm">
+      <div class="checkbox-group">
+        <input type="checkbox" id="differential" />
+        <label for="differential">
+          Is the supply eligible to be taxed at a differential percentage (%) of the existing rate of tax, as notified by the Government?
+        </label>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col">
+          <div class="form-group">
+            <label for="pos">POS <span class="mandatory">*</span></label>
+            <select id="pos" required>
+              <option value="">Select</option>
+              <option value="35">35-Andaman and Nicobar Islands</option>
+              <option value="37">37-Andhra Pradesh</option>
+              <option value="12">12-Arunachal Pradesh</option>
+              <option value="18">18-Assam</option>
+              <option value="10">10-Bihar</option>
+              <option value="04">04-Chandigarh</option>
+              <option value="22">22-Chhattisgarh</option>
+              <option value="26">26-Dadra and Nagar Haveli and Daman and Diu</option>
+              <option value="25">25-Daman and Diu</option>
+              <option value="07">07-Delhi</option>
+              <option value="96">96-Foreign Country</option>
+              <option value="30">30-Goa</option>
+              <option value="24">24-Gujarat</option>
+              <option value="06">06-Haryana</option>
+              <option value="02">02-Himachal Pradesh</option>
+              <option value="01">01-Jammu and Kashmir</option>
+              <option value="20">20-Jharkhand</option>
+              <option value="29">29-Karnataka</option>
+              <option value="32">32-Kerala</option>
+              <option value="38">38-Ladakh</option>
+              <option value="31">31-Lakshadweep</option>
+              <option value="23">23-Madhya Pradesh</option>
+              <option value="27">27-Maharashtra</option>
+              <option value="14">14-Manipur</option>
+              <option value="17">17-Meghalaya</option>
+              <option value="15">15-Mizoram</option>
+              <option value="13">13-Nagaland</option>
+              <option value="21">21-Odisha</option>
+              <option value="97">97-Other Territory</option>
+              <option value="34">34-Puducherry</option>
+              <option value="03">03-Punjab</option>
+              <option value="08">08-Rajasthan</option>
+              <option value="11">11-Sikkim</option>
+              <option value="33">33-Tamil Nadu</option>
+              <option value="36">36-Telangana</option>
+              <option value="16">16-Tripura</option>
+              <option value="09">09-Uttar Pradesh</option>
+              <option value="05">05-Uttarakhand</option>
+              <option value="19">19-West Bengal</option>
+            </select>
+            <div class="error-message" id="pos-error">Please select a valid Place of Supply</div>
+          </div>
+        </div>
+
+        <div class="form-col">
+          <div class="form-group">
+            <label for="invoiceNo">Invoice No. <span class="mandatory">*</span></label>
+            <input type="text" id="invoiceNo" required maxlength="16" />
+            <div class="error-message" id="invoiceNo-error">Invoice number is required (alphanumeric, up to 16 characters)</div>
+          </div>
+        </div>
+
+        <div class="form-col">
+          <div class="form-group">
+            <label for="invoiceDate">Invoice Date <span class="mandatory">*</span></label>
+            <input type="date" id="invoiceDate" required />
+            <div class="error-message" id="invoiceDate-error">Invoice date is required</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col">
+          <div class="form-group" id="supplyTypeGroup" class="hidden">
+            <label for="supplyType">Supply Type</label>
+            <input type="text" id="supplyType" disabled value="Inter-State" />
+          </div>
+        </div>
+
+        <div class="form-col">
+          <div class="form-group">
+            <label for="invoiceValue">Total Invoice Value (₹) <span class="mandatory">*</span></label>
+            <input type="text" id="invoiceValue" required placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" />
+            <div class="error-message" id="invoiceValue-error">Enter a valid positive number (e.g., 100.00)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-details">
+        <h3>Item Details</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th rowspan="2" style="vertical-align: middle;">Rate(%)</th>
+                <th rowspan="2" style="vertical-align: middle;">Taxable Value (₹) <span class="mandatory">*</span></th>
+                <th colspan="2" style="text-align: center;">Amount of Tax</th>
+              </tr>
+              <tr>
+                <th>Integrated Tax (₹) <span class="mandatory">*</span></th>
+                <th>Cess (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rate-col">0%</td>
+                <td class="input-col"><input type="text" data-rate="0" class="taxable-value" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="0" class="integrated-tax" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="0" class="cess" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+              </tr>
+              <tr>
+                <td class="rate-col">0.1%</td>
+                <td class="input-col"><input type="text" data-rate="0.1" class="taxable-value" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="0.1" class="integrated-tax" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="0.1" class="cess" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+              </tr>
+              <tr>
+                <td class="rate-col">0.25%</td>
+                <td class="input-col"><input type="text" data-rate="0.25" class="taxable-value" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="0.25" class="integrated-tax" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="0.25" class="cess" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+              </tr>
+              <tr>
+                <td class="rate-col">1%</td>
+                <td class="input-col"><input type="text" data-rate="1" class="taxable-value" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="1" class="integrated-tax" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="1" class="cess" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+              </tr>
+              <tr>
+                <td class="rate-col">1.5%</td>
+                <td class="input-col"><input type="text" data-rate="1.5" class="taxable-value" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="1.5" class="integrated-tax" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="1.5" class="cess" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+              </tr>
+              <tr>
+                <td class="rate-col">3%</td>
+                <td class="input-col"><input type="text" data-rate="3" class="taxable-value" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="3" class="integrated-tax" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="3" class="cess" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+              </tr>
+              <tr>
+                <td class="rate-col">5%</td>
+                <td class="input-col"><input type="text" data-rate="5" class="taxable-value" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="5" class="integrated-tax" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="5" class="cess" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+              </tr>
+              <tr>
+                <td class="rate-col">6%</td>
+                <td class="input-col"><input type="text" data-rate="6" class="taxable-value" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="6" class="integrated-tax" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="6" class="cess" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+              </tr>
+              <tr>
+                <td class="rate-col">7.5%</td>
+                <td class="input-col"><input type="text" data-rate="7.5" class="taxable-value" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="7.5" class="integrated-tax" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="7.5" class="cess" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+              </tr>
+              <tr>
+                <td class="rate-col">12%</td>
+                <td class="input-col"><input type="text" data-rate="12" class="taxable-value" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="12" class="integrated-tax" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="12" class="cess" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+              </tr>
+              <tr>
+                <td class="rate-col">18%</td>
+                <td class="input-col"><input type="text" data-rate="18" class="taxable-value" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="18" class="integrated-tax" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="18" class="cess" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+              </tr>
+              <tr>
+                <td class="rate-col">28%</td>
+                <td class="input-col"><input type="text" data-rate="28" class="taxable-value" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="28" class="integrated-tax" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+                <td class="input-col"><input type="text" data-rate="28" class="cess" placeholder="0.00" pattern="^\d+(\.\d{1,2})?$" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="button-container">
+        <button type="button" class="btn" id="backBtn">BACK</button>
+        <button type="submit" class="btn" id="saveBtn">SAVE</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Form validation and handling
+    const form = document.getElementById('invoiceForm');
+    const backBtn = document.getElementById('backBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const posField = document.getElementById('pos');
+    const supplyTypeGroup = document.getElementById('supplyTypeGroup');
+    const supplyTypeField = document.getElementById('supplyType');
+
+    // Validation functions
+    function validateField(fieldId, errorId, customCheck = null) {
+      const field = document.getElementById(fieldId);
+      const error = document.getElementById(errorId);
+      
+      let isValid = true;
+      
+      if (field.hasAttribute('required') && !field.value.trim()) {
+        isValid = false;
+      } else if (customCheck && !customCheck(field.value)) {
+        isValid = false;
+      }
+      
+      if (!isValid) {
+        field.classList.add('field-error');
+        error.style.display = 'block';
+      } else {
+        field.classList.remove('field-error');
+        error.style.display = 'none';
+      }
+      
+      return isValid;
+    }
+
+    function validateForm() {
+      let isValid = true;
+      
+      // Validate required fields
+      isValid &= validateField('pos', 'pos-error');
+      isValid &= validateField('invoiceNo', 'invoiceNo-error', (value) => {
+        return /^[a-zA-Z0-9\/-]{1,16}$/.test(value);
+      });
+      isValid &= validateField('invoiceDate', 'invoiceDate-error');
+      isValid &= validateField('invoiceValue', 'invoiceValue-error', (value) => {
+        return value && !isNaN(parseFloat(value)) && parseFloat(value) > 0 && /^\d+(\.\d{1,2})?$/.test(value);
+      });
+
+      // Validate at least one tax row has valid data
+      let hasTaxData = false;
+      document.querySelectorAll('tbody tr').forEach(row => {
+        const taxableValue = row.querySelector('.taxable-value').value;
+        const integratedTax = row.querySelector('.integrated-tax').value;
+        if (taxableValue && integratedTax && /^\d+(\.\d{1,2})?$/.test(taxableValue) && /^\d+(\.\d{1,2})?$/.test(integratedTax)) {
+          hasTaxData = true;
+        }
+      });
+
+      if (!hasTaxData) {
+        alert('Please enter at least one valid taxable value and integrated tax amount.');
+        isValid = false;
+      }
+
+      return isValid;
+    }
+
+    // Auto-calculate integrated tax based on taxable value
+    function calculateTax(taxableInput) {
+      const rate = parseFloat(taxableInput.dataset.rate);
+      const taxableValue = parseFloat(taxableInput.value) || 0;
+      const integratedTax = (taxableValue * rate) / 100;
+      
+      const integratedTaxInput = taxableInput.closest('tr').querySelector('.integrated-tax');
+      integratedTaxInput.value = integratedTax.toFixed(2);
+      
+      updateTotalInvoiceValue();
+    }
+
+    // Update total invoice value based on all taxable values and taxes
+    function updateTotalInvoiceValue() {
+      let total = 0;
+      
+      document.querySelectorAll('.taxable-value').forEach(input => {
+        const taxableValue = parseFloat(input.value) || 0;
+        const integratedTax = parseFloat(input.closest('tr').querySelector('.integrated-tax').value) || 0;
+        const cess = parseFloat(input.closest('tr').querySelector('.cess').value) || 0;
+        
+        total += taxableValue + integratedTax + cess;
+      });
+      
+      document.getElementById('invoiceValue').value = total.toFixed(2);
+    }
+
+    // Show/hide supply type based on POS selection
+    function updateSupplyType() {
+      if (posField.value) {
+        supplyTypeGroup.classList.remove('hidden');
+        supplyTypeField.value = 'Inter-State';
+      } else {
+        supplyTypeGroup.classList.add('hidden');
+        supplyTypeField.value = '';
+      }
+    }
+
+    // Event listeners
+    posField.addEventListener('change', updateSupplyType);
+
+    document.querySelectorAll('.taxable-value').forEach(input => {
+      input.addEventListener('input', function() {
+        if (/^\d+(\.\d{0,2})?$/.test(this.value) || this.value === '') {
+          calculateTax(this);
+        } else {
+          this.value = '';
+          alert('Please enter a valid number (e.g., 100.00)');
+        }
+      });
+      
+      input.addEventListener('blur', function() {
+        if (this.value && !isNaN(parseFloat(this.value))) {
+          this.value = parseFloat(this.value).toFixed(2);
+        }
+      });
+    });
+
+    document.querySelectorAll('.integrated-tax, .cess').forEach(input => {
+      input.addEventListener('input', function() {
+        if (!/^\d+(\.\d{0,2})?$/.test(this.value) && this.value !== '') {
+          this.value = '';
+          alert('Please enter a valid number (e.g., 100.00)');
+        } else {
+          updateTotalInvoiceValue();
+        }
+      });
+      
+      input.addEventListener('blur', function() {
+        if (this.value && !isNaN(parseFloat(this.value))) {
+          this.value = parseFloat(this.value).toFixed(2);
+        }
+      });
+    });
+
+    document.getElementById('invoiceValue').addEventListener('input', function() {
+      if (!/^\d+(\.\d{0,2})?$/.test(this.value) && this.value !== '') {
+        this.value = '';
+        alert('Please enter a valid number (e.g., 100.00)');
+      }
+    });
+
+    document.getElementById('invoiceValue').addEventListener('blur', function() {
+      if (this.value && !isNaN(parseFloat(this.value))) {
+        this.value = parseFloat(this.value).toFixed(2);
+      }
+    });
+
+    ['pos', 'invoiceNo', 'invoiceDate', 'invoiceValue'].forEach(fieldId => {
+      document.getElementById(fieldId).addEventListener('input', function() {
+        this.classList.remove('field-error');
+        document.getElementById(fieldId + '-error').style.display = 'none';
+      });
+    });
+
+    // Save data to localStorage
+    function saveDataToStorage(invoiceData) {
+      try {
+        let existingData = JSON.parse(localStorage.getItem('gstr1_invoices')) || [];
+        existingData.push(invoiceData);
+        localStorage.setItem('gstr1_invoices', JSON.stringify(existingData));
+      } catch (e) {
+        console.error('Error saving data:', e);
+      }
+    }
+
+    // Form submission
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      if (validateForm()) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'SAVING...';
+        
+        // Aggregate tax details
+        let totalTaxableValue = 0;
+        let totalIntegratedTax = 0;
+        let totalCess = 0;
+        
+        const taxDetails = [];
+        document.querySelectorAll('tbody tr').forEach(row => {
+          const rate = row.querySelector('.rate-col').textContent.replace('%', '');
+          const taxableValue = parseFloat(row.querySelector('.taxable-value').value) || 0;
+          const integratedTax = parseFloat(row.querySelector('.integrated-tax').value) || 0;
+          const cess = parseFloat(row.querySelector('.cess').value) || 0;
+          
+          if (taxableValue || integratedTax || cess) {
+            taxDetails.push({
+              rate: rate,
+              taxableValue: taxableValue.toFixed(2),
+              integratedTax: integratedTax.toFixed(2),
+              cess: cess.toFixed(2)
+            });
+            totalTaxableValue += taxableValue;
+            totalIntegratedTax += integratedTax;
+            totalCess += cess;
+          }
+        });
+        
+        // Collect form data
+        const formData = {
+          id: Date.now(),
+          differential: document.getElementById('differential').checked,
+          pos: document.getElementById('pos').value,
+          supplyType: document.getElementById('supplyType').value,
+          invoiceNo: document.getElementById('invoiceNo').value,
+          invoiceDate: document.getElementById('invoiceDate').value,
+          totalValue: parseFloat(document.getElementById('invoiceValue').value).toFixed(2),
+          taxableValue: totalTaxableValue.toFixed(2),
+          integratedTax: totalIntegratedTax.toFixed(2),
+          cess: totalCess.toFixed(2),
+          centralTax: '0.00', // Default for B2C invoices
+          stateTax: '0.00',  // Default for B2C invoices
+          dateAdded: new Date().toISOString(),
+          taxDetails: taxDetails
+        };
+        
+        // Save to localStorage
+        saveDataToStorage(formData);
+        
+        // Simulate API call
+        setTimeout(() => {
+          alert('Invoice saved successfully!');
+          console.log('Form Data:', formData);
+          
+          // Reset form
+          form.reset();
+          supplyTypeGroup.classList.add('hidden');
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'SAVE';
+          
+          // Set default date
+          const today = new Date().toISOString().split('T')[0];
+          document.getElementById('invoiceDate').value = today;
+          
+          // Redirect to summary page
+          window.location.href = '/b2cl_summary.html'; // Update with actual path
+        }, 1000);
+      } else {
+        alert('Please fill in all required fields correctly.');
+      }
+    });
+
+    // Back button functionality
+    backBtn.addEventListener('click', function() {
+      if (confirm('Are you sure you want to go back? Any unsaved changes will be lost.')) {
+        window.location.href = '/returns1/gstr1/'; // Update with actual path
+      }
+    });
+
+    // Initialize form
+    document.addEventListener('DOMContentLoaded', function() {
+      // Set today's date as default
+      const dateField = document.getElementById('invoiceDate');
+      const today = new Date().toISOString().split('T')[0];
+      dateField.value = today;
+      
+      // Focus on POS field
+      posField.focus();
+    });
+  </script>
+{% endblock %}

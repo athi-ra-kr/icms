@@ -1,0 +1,470 @@
+{% extends 'gov.html' %}
+{% block title %}B2B Invoice - Add Invoice{% endblock %}
+
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GST Payment of Tax</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            font-size: 14px;
+        }
+        
+        .top-nav {
+            background-color: #fff;
+            padding: 10px 20px;
+            border-bottom: 1px solid #ddd;
+            font-size: 13px;
+        }
+        
+        .breadcrumb {
+            color: #337ab7;
+        }
+        
+        .breadcrumb a {
+            color: #337ab7;
+            text-decoration: none;
+        }
+        
+        .language-selector {
+            float: right;
+            font-size: 13px;
+        }
+        
+        .main-header {
+            background: linear-gradient(135deg, #17a2b8, #20c997);
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .help-btn {
+            background-color: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .info-box {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 4px;
+            padding: 15px 18px;
+            margin: 15px 0;
+            font-size: 13px;
+            color: #0c5460;
+            position: relative;
+            line-height: 1.5;
+        }
+        
+        .info-box .close-btn {
+            position: absolute;
+            right: 12px;
+            top: 10px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #0c5460;
+            cursor: pointer;
+        }
+        
+        .info-icon {
+            color: #17a2b8;
+            font-weight: bold;
+            margin-right: 8px;
+            font-size: 14px;
+        }
+        
+        .table-container {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .table-scroll {
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1400px;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px 8px;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #495057;
+            font-size: 13px;
+        }
+        
+        .description-col {
+            background-color: #f8f9fa;
+            text-align: left;
+            font-weight: bold;
+            min-width: 90px;
+            max-width: 90px;
+            padding-left: 12px;
+            position: sticky;
+            left: 0;
+            z-index: 5;
+            font-size: 13px;
+        }
+        
+        .number-col {
+            min-width: 50px;
+            font-size: 11px;
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        
+        .button-container {
+            text-align: center;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #ddd;
+        }
+        
+        .btn {
+            padding: 10px 18px;
+            margin: 6px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .btn-back {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-create {
+            background-color: #007bff;
+            color: white;
+        }
+        
+        .btn-payment {
+            background-color: #17a2b8;
+            color: white;
+        }
+        
+        .btn-proceed {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-liability {
+            background-color: #6c757d;
+            color: white;
+            margin-top: 12px;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+        }
+        
+        .value-cell {
+            background-color: #fff;
+            font-size: 12px;
+        }
+        
+        .empty-cell {
+            background-color: #f8f9fa;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .btn {
+                display: block;
+                width: 100%;
+                margin: 5px 0;
+                font-size: 13px;
+            }
+            
+            th, td {
+                font-size: 11px;
+                padding: 8px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <div class="top-nav">
+        <div class="breadcrumb">
+            <a href="#">Dashboard</a> > <a href="#">Returns</a> > <a href="#">GSTR-3B</a> > Payment of Tax
+        </div>
+        <div class="language-selector">
+            🌐 English
+        </div>
+        <div style="clear: both;"></div>
+    </div>
+    
+    <!-- Main Header -->
+    <div class="main-header">
+        <div class="header-title">6.1 Payment of Tax</div>
+        <button class="help-btn">Help ❓</button>
+    </div>
+    
+    <div class="container">
+        <!-- Info Box 1 -->
+        <div class="info-box">
+            <button class="close-btn">×</button>
+            <span class="info-icon">ℹ️</span>
+            The cash available as on date and ITC available (considering ITC of current tax period) are shown in this table.
+        </div>
+        
+        <!-- Table 1: Cash and Credit Ledger Balance -->
+        <div class="table-container">
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th rowspan="2" class="description-col">Description</th>
+                            <th colspan="5">Cash Ledger Balance</th>
+                            <th colspan="4">Credit Ledger Balance</th>
+                        </tr>
+                        <tr>
+                            <th>Integrated Tax<br>(₹)</th>
+                            <th>Central Tax (₹)</th>
+                            <th>State/UT Tax (₹)</th>
+                            <th>CESS (₹)</th>
+                            <th>Total (₹)</th>
+                            <th>Integrated Tax<br>(₹)</th>
+                            <th>Central Tax (₹)</th>
+                            <th>State/UT Tax (₹)</th>
+                            <th>CESS (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="description-col">Tax</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0</td>
+                            <td class="value-cell">0</td>
+                            <td class="value-cell">0</td>
+                            <td class="value-cell">0.00</td>
+                        </tr>
+                        <tr>
+                            <td class="description-col">Interest</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="value-cell">0.00</td>
+                        </tr>
+                        <tr>
+                            <td class="description-col">Late Fees</td>
+                            <td class="empty-cell"></td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="empty-cell"></td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="value-cell">0.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Info Box 2 -->
+        <div class="info-box">
+            <span class="info-icon">ℹ️</span>
+            System has auto-populated 'Tax to be paid through ITC' fields with optimum utilization amounts based on provisions of the law relating to credit utilization. However, you may edit the ITC utilization. As you make change the cash requirement will get changed.
+            <br><br>
+            If available cash balance in Electronic cash ledger is not sufficient to offset the liabilities, additional cash required for paying liability is being reflected in the last column of the Table (Addition cash required). You may create challan for that amount directly by clicking on the "Create Challan" button.
+        </div>
+        
+        <!-- Info Box 3 -->
+        <div class="info-box">
+            <button class="close-btn">×</button>
+            <span class="info-icon">ℹ️</span>
+            The ITC and Cash utilization information entered will only be available for 2 days. After expiry of 2 days, the suggested utilization shall be reverted to original system suggested utilization.
+        </div>
+        
+        <!-- Table 2: Detailed Tax Payment Information -->
+        <div class="table-container">
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th rowspan="2" class="description-col">Description</th>
+                            <th rowspan="2">Other than<br>reverse charge<br>Tax payable (₹)</th>
+                            <th colspan="4">Paid through ITC</th>
+                            <th rowspan="2">Other than<br>reverse charge<br>Tax to be paid in<br>Cash(₹)</th>
+                            <th rowspan="2">Reverse charge<br>Tax payable(₹)</th>
+                            <th rowspan="2">Reverse charge<br>Tax to be paid in<br>cash(₹)</th>
+                            <th rowspan="2">Interest Payable<br>(₹)</th>
+                            <th rowspan="2">Interest to be<br>paid in cash (₹)</th>
+                            <th rowspan="2">Late Fee<br>Payable (₹)</th>
+                            <th rowspan="2">Late Fee to be<br>paid in cash (₹)</th>
+                            <th rowspan="2">Utilizable Cash<br>balance (₹)</th>
+                            <th rowspan="2">Additional Cash<br>required (₹)</th>
+                        </tr>
+                        <tr>
+                            <th>Integrated Tax<br>(₹)</th>
+                            <th>Central Tax (₹)</th>
+                            <th>State/UT Tax (₹)</th>
+                            <th>CESS (₹)</th>
+                        </tr>
+                        <tr>
+                            <th class="number-col">1</th>
+                            <th class="number-col">2</th>
+                            <th class="number-col">3</th>
+                            <th class="number-col">4</th>
+                            <th class="number-col">5</th>
+                            <th class="number-col">6</th>
+                            <th class="number-col">7(2 - 3 - 4 - 5 - 6)</th>
+                            <th class="number-col">8</th>
+                            <th class="number-col">9</th>
+                            <th class="number-col">10</th>
+                            <th class="number-col">11</th>
+                            <th class="number-col">12</th>
+                            <th class="number-col">13</th>
+                            <th class="number-col">14</th>
+                            <th class="number-col">15</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="description-col">Integrated<br>Tax</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="empty-cell"></td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                        </tr>
+                        <tr>
+                            <td class="description-col">Central Tax</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                        </tr>
+                        <tr>
+                            <td class="description-col">State/UT<br>Tax</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="empty-cell"></td>
+                            <td class="value-cell">0.00</td>
+                            <td class="empty-cell"></td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                        </tr>
+                        <tr>
+                            <td class="description-col">CESS</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="value-cell">0.00</td>
+                            <td class="value-cell">0.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Button Container -->
+            <div class="button-container">
+                <button class="btn btn-back">BACK</button>
+                <button class="btn btn-create">CREATE CHALLAN</button>
+                <button class="btn btn-payment">MAKE PAYMENT/POST CREDIT TO LEDGER</button>
+                <button class="btn btn-proceed">PROCEED TO FILE</button>
+                <br>
+                <button class="btn btn-liability">TAX LIABILITY BREAKUP AS APPLICABLE</button>
+            </div>
+        </div>
+        
+        
+    </div>
+{% endblock %}

@@ -1,0 +1,206 @@
+{% extends 'gov.html' %}
+
+{% block title %}TRN Login{% endblock %}
+
+{% block content %}
+<style>
+  .step-btn {
+    border-radius: 0;
+    width: 100%;
+    text-align: left;
+    padding: 8px 12px;
+    font-weight: 500;
+    border: 1px solid #dee2e6;
+  }
+
+  .step-btn.active {
+    background-color: #007bff;
+    color: white;
+  }
+
+  .step-btn.inactive {
+    background-color: #f8f9fa;
+    color: #495057;
+  }
+
+  .section-title {
+    background-color: #f1f1f1;
+    padding: 8px 12px;
+    font-weight: bold;
+    border: 1px solid #dee2e6;
+  }
+
+  .form-control-plaintext {
+    background-color: #e9ecef;
+    padding: 8px;
+    border-radius: 4px;
+  }
+
+  .info-box {
+    background-color: #fff3cd;
+    border: 1px solid #ffeeba;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+  }
+
+  .info-box .info-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #6c757d;
+  }
+
+  .info-box .info-value {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .card {
+    border-radius: 0;
+    border: 1px solid #ced4da;
+  }
+
+  .form-check-label {
+    font-weight: 500;
+  }
+</style>
+
+<div class="container-fluid mt-4">
+  <!-- Info Box -->
+  <div class="info-box row text-center">
+    <div class="col-md-3">
+      <div class="info-label">Application Type</div>
+      <div class="info-value">New Registration</div>
+    </div>
+    <div class="col-md-3">
+      <div class="info-label">Due Date to Complete</div>
+      <div class="info-value">09/07/2025</div>
+    </div>
+    <div class="col-md-3">
+      <div class="info-label">Last Modified</div>
+      <div class="info-value">24/06/2025</div>
+    </div>
+    <div class="col-md-3">
+      <div class="info-label">Profile</div>
+      <div class="info-value">0%</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Left Stepper -->
+    <div class="col-md-3">
+      <div class="d-flex flex-column">
+        <button class="step-btn active">Business Details</button>
+        <button class="step-btn inactive">Promoter Partners</button>
+        <button class="step-btn inactive">Authorized Signatory</button>
+        <button class="step-btn inactive">Authorized Representative</button>
+        <button class="step-btn inactive">Principal Place of Business</button>
+        <button class="step-btn inactive">Additional Places of Business</button>
+        <button class="step-btn inactive">Goods And Services</button>
+        <button class="step-btn inactive">State Specific Information</button>
+        <button class="step-btn inactive">Aadhaar Authentication</button>
+        <button class="step-btn inactive">Verification</button>
+      </div>
+    </div>
+
+    <!-- Right Form Area -->
+    <div class="col-md-9">
+      <div class="card p-3">
+        <div class="section-title">Details of your Business</div>
+        <div class="row mt-3">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Legal Name of the Business</label>
+            <div class="form-control-plaintext">Kishore Kumar</div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Permanent Account Number (PAN)</label>
+            <div class="form-control-plaintext">BIIXG4691J</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Trade Name</label>
+            <input type="text" class="form-control" placeholder="Enter Legal Name of Business" />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Constitution of Business</label>
+            <select class="form-select">
+              <option>Select</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Name of the State</label>
+            <div class="form-control-plaintext">Uttar Pradesh</div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">District</label>
+            <div class="form-control-plaintext">Gautam Buddha Nagar</div>
+          </div>
+        </div>
+
+        <!-- Switches -->
+        <div class="form-check form-switch mb-3">
+          <input class="form-check-input" type="checkbox" id="casualSwitch">
+          <label class="form-check-label" for="casualSwitch">Are you applying for registration as a casual taxable person?</label>
+        </div>
+
+        <div class="form-check form-switch mb-3">
+          <input class="form-check-input" type="checkbox" id="compositionSwitch">
+          <label class="form-check-label" for="compositionSwitch">Option for Composition</label>
+        </div>
+
+        <!-- Dates & Reason -->
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Reason to obtain registration</label>
+            <select class="form-select">
+              <option>Select</option>
+            </select>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Date of commencement of Business</label>
+            <input type="date" class="form-control" />
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Date on which liability to register arises</label>
+            <input type="date" class="form-control" />
+          </div>
+        </div>
+
+        <!-- Existing Registrations -->
+        <div class="section-title mt-4">Indicate Existing Registrations</div>
+        <div class="row mt-3">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Type of Registration</label>
+            <select class="form-select">
+              <option>Select</option>
+            </select>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Registration No.</label>
+            <input type="text" class="form-control" />
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Date of Registration</label>
+            <input type="date" class="form-control" />
+          </div>
+        </div>
+        <div>
+          <button class="btn btn-primary">+ ADD</button>
+          <button class="btn btn-danger ms-2">✖ CANCEL</button>
+        </div>
+
+        <!-- Bottom Buttons -->
+        <div class="d-flex justify-content-end mt-4">
+          <button class="btn btn-secondary me-2">Back</button>
+          <button class="btn btn-primary">Save & Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,236 @@
+{% extends 'studentdashboard.html' %}
+{% block title %}Goods and Service Tax{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f6f8;
+  }
+
+  .nav-bar {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0;
+    margin: 10px 30px 0 30px;
+  }
+
+  .nav-link {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #e0f2fe;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #1d4ed8;
+    text-decoration: none;
+    margin-right: 5px;
+    font-size: 16px;
+  }
+
+  .gst-wrapper {
+    padding: 10px 30px;
+    background-color: #f4f6f8;
+  }
+
+  .gst-wrapper h3 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 20px;
+  }
+
+  .category-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 20px 30px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #e5e7eb;
+    transition: box-shadow 0.2s ease-in-out;
+    text-decoration: none;
+    color: #1f2937;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .category-card:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  }
+
+  .task-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .circle-number {
+    width: 48px;
+    height: 48px;
+    background-color: #dbeafe;
+    color: #1e40af;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .task-details strong {
+    font-size: 17px;
+    font-weight: 600;
+    display: block;
+    color: #111827;
+  }
+
+  .task-details small {
+    color: #6b7280;
+    font-size: 14px;
+  }
+
+  .progress-container {
+    width: 180px;
+    text-align: right;
+  }
+
+  .progress {
+    height: 8px;
+    background-color: #e5e7eb;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 5px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background-color: #22c55e;
+    transition: width 0.4s ease;
+  }
+
+  .progress-container small {
+    font-size: 14px;
+    color: #374151;
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .category-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .progress-container {
+      width: 100%;
+      margin-top: 10px;
+      text-align: left;
+    }
+  }
+</style>
+
+<div class="nav-bar">
+  <a href="/studentdashboard/" class="nav-link">🏠Home</a>
+</div>
+
+<div class="gst-wrapper">
+  <h3>Goods and Service Tax</h3>
+
+  <a href="/course/" class="category-card">
+    <div class="task-info">
+      <div class="circle-number">1</div>
+      <div class="task-details">
+        <strong>Registration - GSTIN</strong>
+        <small>25 Tasks</small>
+      </div>
+    </div>
+    <div class="progress-container">
+      <div class="progress">
+        <div class="progress-bar" style="width: 72%;"></div>
+      </div>
+      <small>72%</small>
+    </div>
+  </a>
+
+  <a href="#" class="category-card">
+    <div class="task-info">
+      <div class="circle-number">2</div>
+      <div class="task-details">
+        <strong>E-Way Bill (Electronic Waybill)</strong>
+        <small>13 Tasks</small>
+      </div>
+    </div>
+    <div class="progress-container">
+      <div class="progress">
+        <div class="progress-bar" style="width: 61.54%;"></div>
+      </div>
+      <small>61.54%</small>
+    </div>
+  </a>
+
+  <a href="/course1/" class="category-card">
+    <div class="task-info">
+      <div class="circle-number">3</div>
+      <div class="task-details">
+        <strong>NIL Return Filing</strong>
+        <small>6 Tasks</small>
+      </div>
+    </div>
+    <div class="progress-container">
+      <div class="progress">
+        <div class="progress-bar" style="width: 33.33%;"></div>
+      </div>
+      <small>33.33%</small>
+    </div>
+  </a>
+
+  <a href="/course2/" class="category-card">
+    <div class="task-info">
+      <div class="circle-number">4</div>
+      <div class="task-details">
+        <strong>E-Filing of GSTR1</strong>
+        <small>12 Tasks</small>
+      </div>
+    </div>
+    <div class="progress-container">
+      <div class="progress">
+        <div class="progress-bar" style="width: 66.67%;"></div>
+      </div>
+      <small>66.67%</small>
+    </div>
+  </a>
+
+  <a href="/page3b" class="category-card">
+    <div class="task-info">
+      <div class="circle-number">5</div>
+      <div class="task-details">
+        <strong>E-Filing of GSTR3B</strong>
+        <small>14 Tasks</small>
+      </div>
+    </div>
+    <div class="progress-container">
+      <div class="progress">
+        <div class="progress-bar" style="width: 64.29%;"></div>
+      </div>
+      <small>64.29%</small>
+    </div>
+  </a>
+
+  <a href="#" class="category-card">
+    <div class="task-info">
+      <div class="circle-number">6</div>
+      <div class="task-details">
+        <strong>E-Filing of GSTR CMP 08</strong>
+        <small>12 Tasks</small>
+      </div>
+    </div>
+    <div class="progress-container">
+      <div class="progress">
+        <div class="progress-bar" style="width: 75%;"></div>
+      </div>
+      <small>75%</small>
+    </div>
+  </a>
+</div>
+
+{% endblock %}

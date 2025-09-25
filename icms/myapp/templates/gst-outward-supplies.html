@@ -1,0 +1,185 @@
+{% extends 'gov.html' %}
+
+{% block title %}TRN Login{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #e5eaef;
+  }
+
+  .top-bar {
+    background-color: #00b6bd;
+    color: white;
+    padding: 15px 20px;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .top-actions {
+    background-color: #00b6bd;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 5px 20px;
+  }
+
+  .top-actions button {
+    background-color: #007c91;
+    color: white;
+    border: none;
+    padding: 7px 15px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 20px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 4px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .info-box {
+    padding: 5px 0;
+  }
+
+  .info-box strong {
+    display: inline-block;
+    width: 150px;
+  }
+
+  .status {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 10px;
+    border-left: 5px solid #28a745;
+    margin-top: 20px;
+  }
+
+  .section {
+    border: 1px solid #ccc;
+    margin-top: 20px;
+    padding: 15px;
+  }
+
+  .section label {
+    font-weight: bold;
+  }
+
+  .note {
+    color: blue;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+
+  .points {
+    margin-left: 20px;
+    color: #333;
+  }
+
+  .info-note {
+    margin-top: 20px;
+    background-color: #e6f2fa;
+    color: #007c91;
+    padding: 10px;
+    border-left: 5px solid #007c91;
+  }
+
+  .download-header {
+    background-color: #2f4b7c;
+    color: white;
+    padding: 10px 15px;
+    margin-top: 30px;
+    font-weight: bold;
+  }
+
+  .btn-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    gap: 10px;
+  }
+
+  .btn-row a {
+    padding: 10px 20px;
+    background-color: #2f4b7c;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+  }
+
+  .btn-row a:hover {
+    background-color: #1f3558;
+  }
+
+  input[type="checkbox"] {
+    transform: scale(1.3);
+    margin-right: 10px;
+  }
+</style>
+
+<div class="top-bar">GSTR-1 - Details of outward supplies of goods or services</div>
+<div class="top-actions">
+  <button>E-INVOICE ADVISORY</button>
+  <button>HELP ❓</button>
+  <button>🔄</button>
+</div>
+
+<div class="container">
+  <div class="info-grid">
+    <div class="info-box"><strong>GSTIN:</strong> 33BACXM3031K1Z5</div>
+    <div class="info-box"><strong>Legal Name:</strong> AKHIL VASUDEV</div>
+    <div class="info-box"><strong>Trade Name:</strong> GK INFOTECH</div>
+    <div class="info-box"><strong>Return Period:</strong> September</div>
+    <div class="info-box"><strong>Status:</strong> Not Filed</div>
+    <div class="info-box"><strong>Due Date:</strong> 11/10/2021</div>
+  </div>
+
+  <div class="status">
+    ✔️ Your Generate Summary request has been received. Please check the status in sometime by clicking on 'Refresh' to view consolidated summary and file GSTR-1
+  </div>
+
+  <div class="section">
+    <label><input type="checkbox" checked> File Nil GSTR-1</label>
+    <div class="note">
+      Note: NIL Form GSTR-1 can be filed by you if you have:
+    </div>
+    <div class="points">
+      a. No Outward Supplies (including supplies on which tax is to be charged on reverse charge basis, zero rated supplies and deemed exports)<br>
+      b. No Amendments to be made to any of the supplies declared in an earlier form<br>
+      c. No Credit or Debit Notes to be declared / amended<br>
+      d. No details of advances received for services is to be declared or adjusted
+    </div>
+  </div>
+
+  <div class="info-note">
+    ℹ️ The taxpayers for whom e-invoicing is not applicable may ignore the sections/options related to e-invoice download...
+  </div>
+
+  <div class="download-header">
+    E-INVOICE DOWNLOAD HISTORY ▼
+  </div>
+
+  <div class="btn-row">
+    <a href="{% url 'file_returns' %}">BACK</a>
+    <a href="#">DOWNLOAD DETAILS FROM E-INVOICES (EXCEL)</a>
+    <a href="#">PREVIEW</a>
+    <a href="#">RESET</a>
+    <a href="/file-gstr1/">FILE STATEMENT</a>
+  </div>
+</div>
+{% endblock %}

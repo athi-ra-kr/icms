@@ -1,0 +1,269 @@
+{% extends 'gov.html' %}
+
+{% block title %}Returns Filing for GST GSTR1{% endblock %}
+
+{% block content %}
+<style>
+    /* Scoped styles for GST Dashboard to avoid conflicts with base template */
+    .gst-dashboard * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .gst-dashboard {
+        font-family: Arial, sans-serif !important;
+        background-color: #e8e8e8 !important;
+        color: #333 !important;
+        min-height: 100vh;
+    }
+
+    .gst-dashboard .header {
+        background-color: #f8f9fa !important;
+        padding: 10px 20px !important;
+        border-bottom: 1px solid #e0e0e0 !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+    }
+
+    .gst-dashboard .breadcrumb {
+        color: #4a90e2 !important;
+        font-size: 14px !important;
+        font-weight: normal !important;
+    }
+
+    .gst-dashboard .breadcrumb a {
+        color: #4a90e2 !important;
+        text-decoration: none !important;
+        margin-right: 5px !important;
+    }
+
+    .gst-dashboard .breadcrumb a:hover {
+        text-decoration: underline !important;
+    }
+
+    .gst-dashboard .breadcrumb span {
+        color: #666 !important;
+    }
+
+    .gst-dashboard .language-selector {
+        color: #666 !important;
+        font-size: 14px !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    .gst-dashboard .language-selector::before {
+        content: "🌐";
+        margin-right: 5px;
+    }
+
+    .gst-dashboard .main-content {
+        padding: 20px !important;
+        max-width: 1400px !important;
+        margin: 0 auto !important;
+    }
+
+    .gst-dashboard .section-header {
+        background: linear-gradient(135deg, #20b2aa, #48d1cc) !important;
+        color: white !important;
+        padding: 15px 20px !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .gst-dashboard .section-title {
+        font-size: 16px !important;
+        font-weight: bold !important;
+        margin: 0 !important;
+        color: white !important;
+    }
+
+    .gst-dashboard .update-icon {
+        background: rgba(255,255,255,0.2) !important;
+        border: 1px solid rgba(255,255,255,0.3) !important;
+        color: white !important;
+        padding: 3px 5px !important;
+        border-radius: 3px !important;
+        cursor: pointer !important;
+        font-size: 12px !important;
+        width: 24px !important;
+        height: 24px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .gst-dashboard .update-icon:hover {
+        background: rgba(255,255,255,0.3) !important;
+    }
+
+    .gst-dashboard .upload-info {
+        background-color: #17a2b8 !important;
+        color: white !important;
+        padding: 8px 20px !important;
+        font-size: 14px !important;
+        font-weight: normal !important;
+    }
+
+    .gst-dashboard .no-records-container {
+        background-color: white !important;
+        border: none !important;
+        min-height: 350px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        position: relative !important;
+    }
+
+    .gst-dashboard .no-records {
+        background-color: #d1ecf1 !important;
+        color: #0c5460 !important;
+        padding: 12px 20px !important;
+        border: 1px solid #bee5eb !important;
+        border-radius: 4px !important;
+        display: flex !important;
+        align-items: center !important;
+        font-size: 14px !important;
+        margin: auto !important;
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        white-space: nowrap !important;
+    }
+
+    .gst-dashboard .no-records::before {
+        content: "ℹ️";
+        margin-right: 8px;
+    }
+
+    .gst-dashboard .no-records .close-icon {
+        position: absolute !important;
+        top: 15px !important;
+        right: 20px !important;
+        color: #0c5460 !important;
+        cursor: pointer !important;
+        font-size: 16px !important;
+        opacity: 0.7 !important;
+    }
+
+    .gst-dashboard .action-buttons {
+        background-color: white !important;
+        padding: 15px 20px !important;
+        border: none !important;
+        display: flex !important;
+        justify-content: flex-end !important;
+        gap: 10px !important;
+    }
+
+    .gst-dashboard .btn {
+        padding: 8px 16px !important;
+        border: 1px solid #ccc !important;
+        border-radius: 3px !important;
+        cursor: pointer !important;
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        text-decoration: none !important;
+        display: inline-block !important;
+        text-align: center !important;
+        transition: all 0.2s ease !important;
+        min-width: 100px !important;
+    }
+
+    .gst-dashboard .btn-back {
+        background-color: #f8f9fa !important;
+        color: #333 !important;
+        border-color: #ced4da !important;
+    }
+
+    .gst-dashboard .btn-back:hover {
+        background-color: #e9ecef !important;
+    }
+
+    .gst-dashboard .btn-primary {
+        background-color: #3b5998 !important;
+        color: white !important;
+        border-color: #3b5998 !important;
+    }
+
+    .gst-dashboard .btn-primary:hover {
+        background-color: #2d4373 !important;
+    }
+
+    .gst-dashboard .btn-secondary {
+        background-color: #6c757d !important;
+        color: white !important;
+        border-color: #6c757d !important;
+    }
+
+    .gst-dashboard .btn-secondary:hover {
+        background-color: #5a6268 !important;
+    }
+
+    .gst-dashboard .container {
+        background-color: white !important;
+        border-radius: 0 !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+        overflow: hidden !important;
+        border: 1px solid #ddd !important;
+    }
+
+    /* Override any potential conflicts from base template */
+    .gst-dashboard button {
+        background: none !important;
+        font-family: inherit !important;
+    }
+
+    .gst-dashboard a {
+        text-decoration: none !important;
+    }
+
+    /* Ensure the dashboard takes full width within content area */
+    .gst-dashboard .main-content {
+        width: 100% !important;
+    }
+</style>
+
+<div class="gst-dashboard">
+    <div class="header">
+        <div class="breadcrumb">
+            <a href="#">Dashboard</a> > 
+            <a href="#">Returns</a> > 
+            <a href="#">GSTR-1/FF</a> > 
+            <span>B2CL</span>
+        </div>
+        <div class="language-selector">English</div>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">B2C(Large) Invoices- Summary</h2>
+                <button class="update-icon">🔄</button>
+            </div>
+            
+            <div class="upload-info">
+                Uploaded by Taxpayer
+            </div>
+            
+            <div class="no-records-container">
+                <div class="no-records">
+                    There are no records to be displayed.
+                    <span class="close-icon">×</span>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-back" onclick="history.back()">BACK</button>
+                <a href="/invoices/b2cl-entry/" class="btn btn-primary">ADD RECORD</a>
+                <button class="btn btn-secondary" onclick="importEwbData()">IMPORT EWB DATA</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

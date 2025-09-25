@@ -1,0 +1,233 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <link rel="icon" type="image/png" href="{% static 'media/favicon.png' %}">
+  <meta charset="UTF-8">
+  <title>{% block title %}Student Dashboard{% endblock %}</title>
+  {% load static %}
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9fafb;
+      color: #111827;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      background-color: #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+    }
+
+    header img {
+      height: 42px;
+      margin-right: 10px;
+    }
+
+    .logout-link {
+      text-decoration: none;
+      color: #374151;
+      display: flex;
+      align-items: center;
+      padding: 8px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .logout-link:hover {
+      background-color: #f3f4f6;
+    }
+
+    .logout-link svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .container {
+      padding: 32px 40px;
+      flex: 1;
+    }
+
+    .welcome-message {
+      font-size: 18px;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 26px;
+      font-weight: 600;
+      margin-top: 20px;
+      margin-bottom: 24px;
+      color: #111827;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    .card-link {
+      text-decoration: none;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1f2937;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: #6b7280;
+      margin-bottom: 16px;
+    }
+
+    .progress {
+      height: 10px;
+      background-color: #e5e7eb;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background-color: #10b981;
+    }
+
+    .percentage {
+      text-align: right;
+      font-size: 14px;
+      font-weight: 500;
+      color: #4b5563;
+      margin-top: 8px;
+    }
+
+    .footer {
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+      background-color: #f3f4f6;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="{% static 'media/logo.png' %}" alt="Logo">
+  </div>
+  <a href="{% url 'logout' %}" class="logout-link" title="Logout">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1"/>
+    </svg>
+  </a>
+</header>
+
+<div class="container">
+    {% block content %}
+  <div class="welcome-message">
+    Welcome, <strong>{{ student_name }}</strong> from <strong>{{ institution_name }}</strong>!
+  </div>
+
+  <h2>Learning Contents</h2>
+
+  <div class="grid">
+    <a href="/goodsandservicetax/" class="card-link">
+      <div class="card">
+        <h3>Goods and Service Tax</h3>
+        <p>6 Courses</p>
+        <div class="progress"><div class="progress-bar" style="width: 65.85%;"></div></div>
+        <div class="percentage">65.85% Completed</div>
+      </div>
+    </a>
+
+    <a href="#" class="card-link">
+      <div class="card">
+        <h3>Income Tax</h3>
+        <p>5 Courses</p>
+        <div class="progress"><div class="progress-bar" style="width: 61.54%;"></div></div>
+        <div class="percentage">61.54% Completed</div>
+      </div>
+    </a>
+
+    <a href="#" class="card-link">
+      <div class="card">
+        <h3>Labour Laws</h3>
+        <p>4 Courses</p>
+        <div class="progress"><div class="progress-bar" style="width: 53.85%;"></div></div>
+        <div class="percentage">53.85% Completed</div>
+      </div>
+    </a>
+
+    <a href="#" class="card-link">
+      <div class="card">
+        <h3>Digital Signature Certificate</h3>
+        <p>1 Course</p>
+        <div class="progress"><div class="progress-bar" style="width: 83.33%;"></div></div>
+        <div class="percentage">83.33% Completed</div>
+      </div>
+    </a>
+
+    <a href="#" class="card-link">
+      <div class="card">
+        <h3>Ministry of Corporate Affairs</h3>
+        <p>10 Courses</p>
+        <div class="progress"><div class="progress-bar" style="width: 69.23%;"></div></div>
+        <div class="percentage">69.23% Completed</div>
+      </div>
+    </a>
+
+    <a href="#" class="card-link">
+      <div class="card">
+        <h3>MSME</h3>
+        <p>1 Course</p>
+        <div class="progress"><div class="progress-bar" style="width: 66.67%;"></div></div>
+        <div class="percentage">66.67% Completed</div>
+      </div>
+    </a>
+  </div>
+  {% endblock %}
+</div>
+
+<div class="footer">
+  All Rights Reserved © IcomVidya
+</div>
+
+</body>
+</html>

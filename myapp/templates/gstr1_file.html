@@ -1,0 +1,229 @@
+{% extends 'gov.html' %}
+
+{% block title %}Returns Filing for GST GSTR1{% endblock %}
+
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #e4e9f0;
+    }
+
+    .breadcrumb {
+        font-size: 13px;
+        color: #333;
+        padding: 15px 25px 5px;
+    }
+
+    .language-select {
+        text-align: right;
+        padding: 0 25px 10px;
+        font-size: 13px;
+        color: #000;
+    }
+
+    .info-box {
+        background-color: white;
+        padding: 15px 25px;
+        font-size: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .info-box span {
+        margin-bottom: 5px;
+        min-width: 250px;
+        font-weight: 500;
+    }
+
+    .form-container {
+        max-width: 1000px;
+        margin: 20px auto;
+        background-color: white;
+        padding: 30px 25px;
+        border-radius: 4px;
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-header {
+        background-color: #00b8b8;
+        color: white;
+        padding: 12px 18px;
+        font-size: 16px;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 3px;
+    }
+
+    .refresh-btn {
+        background-color: #006080;
+        border: none;
+        color: white;
+        padding: 5px 10px;
+        font-size: 16px;
+        border-radius: 3px;
+        cursor: pointer;
+    }
+
+    label {
+        font-size: 15px;
+        color: #000;
+        margin-top: 20px;
+        display: block;
+    }
+
+    .checkbox-label {
+        margin: 20px 0 10px;
+        display: flex;
+        align-items: center;
+        font-size: 15px;
+    }
+
+    input[type="checkbox"] {
+        margin-right: 10px;
+        transform: scale(1.2);
+    }
+
+    select {
+        width: 350px;
+        padding: 10px;
+        font-size: 15px;
+        margin-top: 10px;
+        border-radius: 3px;
+        border: 1px solid #ccc;
+    }
+
+    .required {
+        color: red;
+        margin-left: 3px;
+    }
+
+    .button-row {
+        display: flex;
+        justify-content: flex-start;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .button {
+        padding: 10px 25px;
+        background-color: #5c6b93;
+        color: white;
+        font-size: 15px;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .button:hover {
+        background-color: #3e4f78;
+    }
+
+    .back-btn {
+        background-color: white;
+        color: #000;
+        border: 1px solid #5c6b93;
+    }
+
+    .back-btn:hover {
+        background-color: #f2f2f2;
+    }
+
+    .dsc-box {
+        margin-top: 30px;
+        background-color: #f6f8fa;
+        border-left: 5px solid #0073aa;
+        padding: 20px;
+        border-radius: 4px;
+    }
+
+    .dsc-box h4 {
+        font-size: 16px;
+        margin-bottom: 10px;
+        color: #003366;
+    }
+
+    .dsc-box ul {
+        padding-left: 20px;
+        font-size: 14px;
+    }
+
+    .dsc-box li {
+        margin-bottom: 8px;
+    }
+</style>
+
+<!-- Top section -->
+<div class="breadcrumb">Dashboard &gt; Returns &gt; File</div>
+<div class="language-select">🌐 English</div>
+<div class="info-box">
+    <span>GSTIN - 33BACXM3031K1Z5</span>
+    <span>Legal Name - Akhil Vasudev</span>
+    <span>Return Type - GSTR1</span>
+    <span>FY - 2021-2022</span>
+    <span>Return Period - September</span>
+    <span>Status - Ready to File</span>
+</div>
+
+<!-- Form container -->
+<div class="form-container">
+    <div class="form-header">
+        Returns Filing for GST GSTR1
+        <button class="refresh-btn" onclick="location.reload()">&#x21bb;</button>
+    </div>
+
+    <form method="POST" action="/register1/success/">
+        {% csrf_token %}
+        <label class="checkbox-label">
+            <input type="checkbox" id="affirmCheckbox" onchange="toggleSignatory()">
+            I hereby solemnly affirm and declare that the information given herein above is true and correct to the best of my/our knowledge and belief and nothing has been concealed therefrom.
+        </label>
+
+        <div id="signatoryDiv" style="display:none;">
+            <label for="signatory">Authorised signatory<span class="required">*</span></label>
+            <select name="signatory" id="signatory" required>
+                <option value="">Select</option>
+                <option value="Akhil Vasudev">Akhil Vasudev</option>
+            </select>
+        </div>
+
+        <div class="button-row">
+            <a href="{% url 'file_returns' %}" class="button back-btn">BACK</a>
+            <button type="button" class="button">FILE WITH DSC</button>
+            <button type="submit" class="button">FILE WITH EVC</button>
+        </div>
+    </form>
+
+    <div class="dsc-box">
+        <h4>DSC Usage Steps:</h4>
+        <ul>
+            <li>Run the emsigner as Administrator.</li>
+            <li>Open the portal, fill the appropriate details, go till Update Register DSC.</li>
+            <li>Open a separate tab in same browser and type <strong>https://127.0.0.1:1585</strong></li>
+            <li>Click on Advanced</li>
+            <li>Click proceed to 127.0.0.1 (Unsafe)</li>
+            <li>Come back to GST portal, refresh the page</li>
+            <li>Click on register DSC</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function toggleSignatory() {
+        const checkbox = document.getElementById("affirmCheckbox");
+        const signatoryDiv = document.getElementById("signatoryDiv");
+        signatoryDiv.style.display = checkbox.checked ? "block" : "none";
+    }
+</script>
+{% endblock %}

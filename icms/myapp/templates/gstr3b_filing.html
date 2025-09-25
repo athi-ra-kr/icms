@@ -1,0 +1,139 @@
+{% extends 'gov.html' %}
+
+{% block title %}TRN Login{% endblock %}
+
+{% block content %}
+<style>
+    .gstr-body {
+        background-color: #edf1f5;
+        font-family: Arial, sans-serif;
+        padding: 40px;
+    }
+
+    .container {
+        max-width: 900px;
+        background-color: #f4f6f8;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        margin: auto;
+    }
+
+    .breadcrumbs {
+        font-size: 14px;
+        color: #4b5e7b;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-size: 16px;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    input[type="checkbox"] {
+        transform: scale(1.2);
+        margin-right: 8px;
+        vertical-align: middle;
+    }
+
+    select {
+        width: 100%;
+        padding: 10px;
+        font-size: 15px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .required {
+        color: red;
+    }
+
+    .btn-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+    .btn {
+        padding: 10px 16px;
+        font-size: 14px;
+        font-weight: bold;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+    .btn-white {
+        background-color: #fff;
+        border: 1px solid #000;
+        color: #000;
+    }
+
+    .btn-red {
+        background-color: #d57c7c;
+        color: #fff;
+    }
+
+    .btn-blue {
+        background-color: #5a74a5;
+        color: #fff;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+</style>
+
+<div class="gstr-body">
+    <div class="container">
+        <div class="breadcrumbs">
+            Dashboard > Returns > GSTR-3B > Filing of Tax
+        </div>
+
+        <form method="POST" action="{% url 'registration_success' %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="declaration" onclick="toggleDropdown()">
+                    I/We hereby solemnly affirm and declare that the information given herein above is true and correct to the best of my/our knowledge and belief and nothing has been concealed therefrom.
+                </label>
+            </div>
+
+            <div id="signatory-group" class="form-group hidden">
+                <label for="signatory">Authorised signatory <span class="required">*</span></label>
+                <select name="signatory" id="signatory" required>
+                    <option value="">Select</option>
+                    <option value="Akhil Vasudev">Akhil Vasudev</option>
+                </select>
+            </div>
+
+            <div class="btn-row">
+                <button type="button" class="btn btn-white" onclick="window.location.href='#'">BACK</button>
+                <button type="button" class="btn btn-red">SYSTEM GENERATED GSTR-3B</button>
+                <button type="button" class="btn btn-blue">PREVIEW DRAFT GSTR-3B</button>
+                <button type="submit" class="btn btn-blue">FILE GSTR-3B WITH EVC</button>
+                <button type="button" class="btn btn-blue">FILE GSTR-3B WITH DSC</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function toggleDropdown() {
+        const isChecked = document.getElementById('declaration').checked;
+        document.getElementById('signatory-group').classList.toggle('hidden', !isChecked);
+    }
+</script>
+{% endblock %}

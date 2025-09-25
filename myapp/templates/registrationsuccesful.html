@@ -1,0 +1,38 @@
+{% extends 'gov.html' %}
+{% block title %}Registration Successful{% endblock %}
+
+{% block content %}
+<style>
+    body { background-color: #f5f5f5; }
+    .container { max-width: 600px; margin: 60px auto; padding: 0 20px; }
+    .success-container { background-color: white; padding: 60px 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+    .success-icon { width: 80px; height: 80px; background-color: #4caf50; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 30px; font-size: 40px; color: white; }
+    .success-title { font-size: 28px; color: #333; margin-bottom: 20px; font-weight: bold; }
+    .success-message { font-size: 16px; color: #666; margin-bottom: 40px; line-height: 1.6; }
+    .home-btn { padding: 15px 40px; background-color: #3f51b5; color: white; border: none; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; }
+    .home-btn:hover { background-color: #303f9f; color: white; text-decoration: none; }
+</style>
+
+<div class="container">
+    <div class="success-container">
+        <div class="success-icon">✓</div>
+        <h1 class="success-title">Registration Successful!</h1>
+        <p class="success-message">
+            Your registration has been completed successfully. You can now proceed to login with your credentials.
+        </p>
+        <a href="#" class="home-btn" id="backHome">Go to Home</a>
+    </div>
+</div>
+
+<script>
+    document.getElementById('backHome').addEventListener('click', function (e) {
+        e.preventDefault();
+        const topicId = new URLSearchParams(window.location.search).get('topic_id');
+        if (topicId) {
+            window.location.href = '/course/' + topicId + '/';
+        } else {
+            window.location.href = '/course/';  // fallback
+        }
+    });
+</script>
+{% endblock %}

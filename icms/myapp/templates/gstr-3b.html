@@ -1,0 +1,433 @@
+{% extends 'gov.html' %}
+
+{% block title %}Returns Filing for GST GSTR-3B{% endblock %}
+
+{% block content %}
+<div class="gst-content">
+    <style>
+        /* Scope all styles to .gst-content to avoid affecting the header */
+        .gst-content * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .gst-content {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px 0;
+        }
+
+        /* Breadcrumb */
+        .gst-content .breadcrumb {
+            background-color: white;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .gst-content .breadcrumb-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .gst-content .breadcrumb a {
+            color: #337ab7;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .gst-content .breadcrumb span {
+            color: #666;
+            margin: 0 5px;
+        }
+
+        /* Main Container */
+        .gst-content .main-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* Page Title */
+        .gst-content .page-title {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .gst-content .page-title h1 {
+            font-size: 24px;
+            color: #333;
+            font-weight: normal;
+        }
+
+        /* Info Cards */
+        .gst-content .info-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .gst-content .info-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .gst-content .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .gst-content .info-label {
+            color: #666;
+            font-weight: bold;
+        }
+
+        .gst-content .info-value {
+            color: #333;
+        }
+
+        /* Main Content */
+        .gst-content .main-content {
+            background-color: white;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Alert Message */
+        .gst-content .alert {
+            background-color: #f2dede;
+            border: 1px solid #ebccd1;
+            color: #a94442;
+            padding: 15px;
+            margin: 20px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+        }
+
+        .gst-content .alert::before {
+            content: "⚠";
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        /* Form Content */
+        .gst-content .form-content {
+            padding: 20px;
+        }
+
+        .gst-content .mandatory-note {
+            text-align: right;
+            color: #d9534f;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .gst-content .mandatory-note::before {
+            content: "*";
+            margin-right: 5px;
+        }
+
+        /* Question Section */
+        .gst-content .question-section {
+            margin-bottom: 30px;
+        }
+
+        .gst-content .question {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .gst-content .question .required {
+            color: #d9534f;
+            margin-left: 5px;
+        }
+
+        .gst-content .nil-info {
+            background-color: #f0f8ff;
+            border-left: 4px solid #337ab7;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .gst-content .nil-text {
+            flex: 1;
+            padding-right: 20px;
+        }
+
+        .gst-content .nil-info h4 {
+            color: #337ab7;
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .gst-content .nil-conditions {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .gst-content .nil-conditions li {
+            color: #0066cc;
+            margin-bottom: 8px;
+            font-size: 14px;
+            position: relative;
+        }
+
+        .gst-content .nil-conditions li::before {
+            content: "•";
+            position: absolute;
+            left: -15px;
+            color: #0066cc;
+        }
+
+        /* Radio Options */
+        .gst-content .radio-section {
+            border-left: 2px solid #ccc;
+            padding-left: 30px;
+            padding-right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            min-width: 120px;
+        }
+
+        .gst-content .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .gst-content .radio-option input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #5cb85c;
+        }
+
+        .gst-content .radio-option.selected label {
+            font-weight: bold;
+        }
+
+        .gst-content .radio-option label {
+            cursor: pointer;
+        }
+
+        .gst-content .radio-option.selected::before {
+            content: "●";
+            color: #5cb85c;
+            font-size: 16px;
+            margin-right: -24px;
+            z-index: 1;
+        }
+
+        /* Action Buttons */
+        .gst-content .action-buttons {
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .gst-content .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .gst-content .btn-default {
+            background-color: #fff;
+            color: #333;
+            border: 1px solid #ccc;
+        }
+
+        .gst-content .btn-default:hover {
+            background-color: #f5f5f5;
+        }
+
+        .gst-content .btn-primary {
+            background-color: #4472C4;
+            color: white;
+        }
+
+        .gst-content .btn-primary:hover {
+            background-color: #365a9e;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .gst-content .info-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .gst-content .radio-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+                padding-left: 15px;
+            }
+
+            .gst-content .nil-info {
+                flex-direction: column;
+            }
+
+            .gst-content .nil-text {
+                padding-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gst-content .main-container {
+                padding: 0 10px;
+            }
+
+            .gst-content .page-title h1 {
+                font-size: 20px;
+            }
+
+            .gst-content .action-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .gst-content .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="breadcrumb-container">
+            <a href="#">Dashboard</a> <span>></span> <a href="#">Returns</a> <span>></span> <span>GSTR-3B</span>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Page Title -->
+        <div class="page-title">
+            <h1>GSTR-3B - Monthly Return</h1>
+        </div>
+
+        <!-- Info Cards -->
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="info-row">
+                    <span class="info-label">GSTIN</span>
+                    <span class="info-value">32BACXM3031K1Z5</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">FY</span>
+                    <span class="info-value">2021-2022</span>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-row">
+                    <span class="info-label">Legal Name</span>
+                    <span class="info-value">AKHIL MANOJ</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Return Period</span>
+                    <span class="info-value">September</span>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-row">
+                    <span class="info-label">Status</span>
+                    <span class="info-value">Not Filed</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Due Date</span>
+                    <span class="info-value">20/10/2021</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Alert Message -->
+            <div class="alert">
+                You have not filed GSTR-1. Please file it at the earliest.
+            </div>
+
+            <!-- Form Content -->
+            <div class="form-content">
+                <div class="mandatory-note">indicates mandatory fields</div>
+
+                <div class="question-section">
+                    <div class="question">
+                        Do you want to file Nil return?<span class="required">*</span>
+                    </div>
+
+                    <div class="nil-info">
+                        <div class="nil-text">
+                            <h4>Nil Form GSTR-3B for a tax period can be filed if you:</h4>
+                            <ul class="nil-conditions">
+                                <li>Have NOT made any Outward supplies and</li>
+                                <li>Have NOT received any inward supplies and</li>
+                                <li>Do NOT have any liability for the particular tax period.</li>
+                            </ul>
+                        </div>
+                        <div class="radio-section">
+                            <div class="radio-option">
+                                <input type="radio" id="yes" name="nilReturn" value="yes">
+                                <label for="yes">Yes</label>
+                            </div>
+                            <div class="radio-option selected">
+                                <input type="radio" id="no" name="nilReturn" value="no" checked>
+                                <label for="no">No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <a href="/file-returns1/" class="btn btn-default">BACK</a>
+                <a href="/gstr3b_filing_portal/" class="btn btn-primary">NEXT</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle radio button selection
+        document.querySelectorAll('input[name="nilReturn"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.radio-option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                this.closest('.radio-option').classList.add('selected');
+            });
+        });
+
+        // Handle button clicks
+        document.querySelector('.btn-primary').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = '/gstr3b_filing_portal/'; // Replace with actual next page URL
+        });
+    </script>
+</div>
+{% endblock %}

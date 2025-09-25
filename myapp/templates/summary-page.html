@@ -1,0 +1,619 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <link rel="icon" type="image/png" href="{% static 'media/favicon.png' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2C(Large) Invoices - Summary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        .breadcrumb-nav {
+            background-color: #4a90e2;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+            background-color: rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin-right: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
+
+        .breadcrumb span {
+            color: white;
+            font-weight: 500;
+        }
+
+        .language-toggle {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+        }
+
+        .main-header {
+            background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .header-btn {
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .header-btn:hover {
+            background-color: rgba(255,255,255,0.3);
+            transform: translateY(-1px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 25px;
+            background-color: white;
+            min-height: 85vh;
+            border-radius: 8px;
+            margin-top: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .summary-header {
+            background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px 8px 0 0;
+            font-weight: 600;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .upload-info {
+            background-color: #e8f5e8;
+            color: #2e7d32;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 0 0 8px 8px;
+            margin-bottom: 30px;
+        }
+
+        .table-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 15px 20px;
+            font-weight: 600;
+            font-size: 16px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 0 0 8px 8px;
+            overflow: hidden;
+        }
+
+        .invoice-table th {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 15px 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 13px;
+            border-right: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .invoice-table th:last-child {
+            border-right: none;
+        }
+
+        .invoice-table td {
+            padding: 15px 12px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+            border-right: 1px solid #e0e0e0;
+            font-size: 14px;
+        }
+
+        .invoice-table td:last-child {
+            border-right: none;
+        }
+
+        .invoice-table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .invoice-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .invoice-number {
+            color: #3498db;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .invoice-number:hover {
+            text-decoration: underline;
+        }
+
+        .amount {
+            font-weight: 600;
+            color: #27ae60;
+        }
+
+        .action-buttons-cell {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .action-btn {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: white;
+            min-width: 35px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .edit-btn:hover {
+            background: linear-gradient(135deg, #2980b9 0%, #3498db 100%);
+            transform: translateY(-1px);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .delete-btn:hover {
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+            transform: translateY(-1px);
+        }
+
+        .bottom-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            padding: 20px 0;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #7f8c8d 0%, #95a5a6 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(149, 165, 166, 0.4);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2980b9 0%, #3498db 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: linear-gradient(135deg, #138496 0%, #17a2b8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(23, 162, 184, 0.4);
+        }
+
+        .no-records {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            font-size: 16px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+                margin-top: 10px;
+            }
+            
+            .invoice-table {
+                font-size: 12px;
+            }
+            
+            .invoice-table th,
+            .invoice-table td {
+                padding: 10px 8px;
+            }
+            
+            .bottom-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .action-buttons-cell {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+
+        .settings-icon::before {
+            content: "⚙";
+        }
+    </style>
+</head>
+<body>
+    <div class="breadcrumb-nav">
+        <div class="breadcrumb">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#returns">Returns</a>
+            <a href="#gstr1">GSTR-1/IFF</a>
+            <span>B2CL</span>
+        </div>
+        <div class="language-toggle">
+            🌐 English
+        </div>
+    </div>
+
+    <div class="main-header">
+        <div class="header-title">B2C(Large) Invoices- Summary</div>
+        <div class="header-actions">
+            <button class="header-btn settings-icon"></button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="summary-header">
+            <span>B2C(Large) Invoices- Summary</span>
+        </div>
+        <div class="upload-info">
+            Uploaded by Taxpayer
+        </div>
+
+        <div class="table-section">
+            <div class="section-title">Processed Invoices</div>
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th>Invoice No.</th>
+                        <th>Invoice Date</th>
+                        <th>Total Invoice Value (₹)</th>
+                        <th>Total Taxable Value (₹)</th>
+                        <th>Integrated Tax (₹)</th>
+                        <th>Cess (₹)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="invoiceTableBody">
+                    <!-- Invoices will be populated here -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bottom-actions">
+            <button class="btn btn-secondary" onclick="goBack()">BACK</button>
+            <a href="/gstr1.html" class="btn btn-primary">ADD RECORD</a>
+            <button class="btn btn-info" onclick="importData()">IMPORT EWB DATA</button>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let invoiceData = [];
+
+        // Load saved data from localStorage
+        function loadSavedData() {
+            try {
+                const savedData = localStorage.getItem('gstr1_invoices');
+                if (savedData) {
+                    invoiceData = JSON.parse(savedData);
+                }
+            } catch (e) {
+                console.error('Error loading saved data:', e);
+                invoiceData = [];
+            }
+        }
+
+        // Save data to localStorage
+        function saveDataToStorage() {
+            try {
+                localStorage.setItem('gstr1_invoices', JSON.stringify(invoiceData));
+            } catch (e) {
+                console.error('Error saving data:', e);
+            }
+        }
+
+        // Function to add invoice data
+        function addSavedInvoiceData(formData) {
+            const newInvoice = {
+                id: formData.id || Date.now(),
+                invoiceNo: formData.invoiceNo || '',
+                invoiceDate: formData.invoiceDate || '',
+                totalValue: parseFloat(formData.totalValue) || 0,
+                taxableValue: parseFloat(formData.taxableValue) || 0,
+                integratedTax: parseFloat(formData.integratedTax) || 0,
+                cess: parseFloat(formData.cess) || 0,
+                centralTax: parseFloat(formData.centralTax) || 0,
+                stateTax: parseFloat(formData.stateTax) || 0,
+                pos: formData.pos || '',
+                supplyType: formData.supplyType || '',
+                differential: formData.differential || false,
+                dateAdded: formData.dateAdded || new Date().toISOString(),
+                taxDetails: formData.taxDetails || []
+            };
+            
+            // Check for duplicate invoice number
+            if (invoiceData.some(inv => inv.invoiceNo === newInvoice.invoiceNo && inv.id !== newInvoice.id)) {
+                alert('Invoice number already exists. Please use a unique invoice number.');
+                return null;
+            }
+            
+            invoiceData.push(newInvoice);
+            saveDataToStorage();
+            renderInvoiceTable();
+            return newInvoice;
+        }
+
+        // Function to render the invoice table
+        function renderInvoiceTable() {
+            const tbody = document.getElementById('invoiceTableBody');
+            tbody.innerHTML = '';
+
+            if (invoiceData.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="no-records">
+                            No records found. Click "ADD RECORD" to add new invoices.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            invoiceData.forEach(invoice => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><a href="#" class="invoice-number">${invoice.invoiceNo}</a></td>
+                    <td>${invoice.invoiceDate}</td>
+                    <td class="amount">${parseFloat(invoice.totalValue).toFixed(2)}</td>
+                    <td class="amount">${parseFloat(invoice.taxableValue).toFixed(2)}</td>
+                    <td class="amount">${parseFloat(invoice.integratedTax).toFixed(2)}</td>
+                    <td class="amount">${parseFloat(invoice.cess).toFixed(2)}</td>
+                    <td>
+                        <div class="action-buttons-cell">
+                            <button class="action-btn edit-btn" onclick="editInvoice('${invoice.id}')" title="Edit">✏️</button>
+                            <button class="action-btn delete-btn" onclick="deleteInvoice('${invoice.id}')" title="Delete">🗑️</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Function to edit an invoice
+        function editInvoice(invoiceId) {
+            const invoice = invoiceData.find(inv => inv.id == invoiceId);
+            if (!invoice) return;
+            
+            // Create edit form with pre-filled data
+            const formHtml = `
+                <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; display: flex; justify-content: center; align-items: center;">
+                    <div style="background: white; padding: 20px; border-radius: 8px; width: 500px; max-width: 90vw;">
+                        <h3 style="margin-bottom: 20px; color: #2c3e50;">Edit Invoice: ${invoice.invoiceNo}</h3>
+                        <form id="editInvoiceForm">
+                            <div style="margin-bottom: 15px;">
+                                <label style="display: block; margin-bottom: 5px; font-weight: 600;">Invoice No:</label>
+                                <input type="text" name="invoiceNo" value="${invoice.invoiceNo}" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label style="display: block; margin-bottom: 5px; font-weight: 600;">Invoice Date:</label>
+                                <input type="date" name="invoiceDate" value="${invoice.invoiceDate}" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label style="display: block; margin-bottom: 5px; font-weight: 600;">Total Invoice Value (₹):</label>
+                                <input type="number" name="totalValue" value="${invoice.totalValue}" step="0.01" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label style="display: block; margin-bottom: 5px; font-weight: 600;">Total Taxable Value (₹):</label>
+                                <input type="number" name="taxableValue" value="${invoice.taxableValue}" step="0.01" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label style="display: block; margin-bottom: 5px; font-weight: 600;">Integrated Tax (₹):</label>
+                                <input type="number" name="integratedTax" value="${invoice.integratedTax}" step="0.01" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; margin-bottom: 5px; font-weight: 600;">Cess (₹):</label>
+                                <input type="number" name="cess" value="${invoice.cess}" step="0.01" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            </div>
+                            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                                <button type="button" onclick="closeForm()" style="padding: 10px 20px; background: #95a5a6; color: white; border: none; border-radius: 4px; cursor: pointer;">Cancel</button>
+                                <button type="submit" style="padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer;">Update</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+            
+            const formContainer = document.createElement('div');
+            formContainer.innerHTML = formHtml;
+            formContainer.id = 'formOverlay';
+            document.body.appendChild(formContainer);
+            
+            // Handle form submission
+            document.getElementById('editInvoiceForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                
+                // Check for duplicate invoice number
+                const newInvoiceNo = formData.get('invoiceNo');
+                if (invoiceData.some(inv => inv.invoiceNo === newInvoiceNo && inv.id != invoiceId)) {
+                    alert('Invoice number already exists. Please use a unique invoice number.');
+                    return;
+                }
+                
+                // Update the invoice data
+                const index = invoiceData.findIndex(inv => inv.id == invoiceId);
+                if (index !== -1) {
+                    invoiceData[index] = {
+                        ...invoiceData[index],
+                        invoiceNo: formData.get('invoiceNo'),
+                        invoiceDate: formData.get('invoiceDate'),
+                        totalValue: parseFloat(formData.get('totalValue')),
+                        taxableValue: parseFloat(formData.get('taxableValue')),
+                        integratedTax: parseFloat(formData.get('integratedTax')),
+                        cess: parseFloat(formData.get('cess')),
+                        dateAdded: new Date().toISOString()
+                    };
+                    
+                    saveDataToStorage();
+                    renderInvoiceTable();
+                    closeForm();
+                    alert(`Invoice ${invoiceData[index].invoiceNo} has been updated successfully!`);
+                }
+            });
+        }
+
+        // Function to delete an invoice
+        function deleteInvoice(invoiceId) {
+            if (confirm(`Are you sure you want to delete invoice ${invoiceData.find(inv => inv.id == invoiceId)?.invoiceNo}?`)) {
+                invoiceData = invoiceData.filter(invoice => invoice.id != invoiceId);
+                saveDataToStorage();
+                renderInvoiceTable();
+                alert(`Invoice has been deleted successfully.`);
+            }
+        }
+
+        // Function to go back
+        function goBack() {
+            window.history.back();
+        }
+
+        // Function to import EWB data
+        function importData() {
+            alert('Import EWB Data functionality\n\nThis would open a file upload dialog to import e-way bill data.');
+        }
+
+        // Function to close the form
+        function closeForm() {
+            const formOverlay = document.getElementById('formOverlay');
+            if (formOverlay) {
+                formOverlay.remove();
+            }
+        }
+
+        // Initialize the table on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSavedData();
+            renderInvoiceTable();
+        });
+
+        // Make functions available globally
+        window.addInvoiceToList = addSavedInvoiceData;
+        window.loadGSTRData = loadSavedData;
+        window.getGSTRInvoices = function() { return invoiceData; };
+        window.clearGSTRData = function() { 
+            invoiceData = []; 
+            localStorage.removeItem('gstr1_invoices');
+            renderInvoiceTable();
+        };
+    </script>
+</body>
+</html>
